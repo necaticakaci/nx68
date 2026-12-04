@@ -1,0 +1,72 @@
+# Copyright 2026 Necati Çakacı
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# File: cpi.lst
+# Description: Cycles-per-instruction microbenchmarks.
+#
+# run_bench.py turns this table into an assembly program (build/bench/cpi.S)
+# that runs on the same crt0 and markers as the C suite. Every entry becomes two
+# measured regions, a short one (id 0x100+N) and a long one (id N), that differ
+# by 128 repetitions of the body; (cycles_long - cycles_short) / 128 is the
+# steady-state cost of one body, free of marker and prefetch start-up effects.
+#
+#   rep   <body>   the body is repeated inline (straight-line code)
+#   loop  <body>   the body runs as a DBRA loop on D7 (cost includes the DBRA)
+#
+# A short branch cannot target the next instruction (displacement 0 selects the
+# word form), so the BRA.S / Bcc.S bodies include a NOP: skipped when the
+# branch is taken, executed when it is not.
+#
+# Bodies are gas syntax; ';' separates statements. At region start (init_regs):
+#   D0=0x00001234 D1=0x00005678 D2=100000 D3=0 D4=5 D5=0x00FF00FF
+#   A0=buf A1=buf+4096 A2=buf+2048 A3=address of an RTS
+# buf is 4 KB, zero at program start and then written by earlier regions.
+# The condition codes are those left by the start-marker store (Z=0, N=0).
+# D7 and the SP belong to the harness. D1 is reported as the region's result
+# and compared between the cores of a run.
+#
+# id  kind  body
+#
+1     rep   nop
+2     rep   moveq #1,%d0
+3     rep   add.l %d0,%d1
+4     rep   add.w %d0,%d1
+5     rep   move.l %d0,%d1
+6     rep   cmp.l %d0,%d1
+7     rep   addq.l #1,%d0
+8     rep   addq.l #4,%a2
+9     rep   addi.w #1,%d0
+10    rep   addi.l #1,%d0
+11    rep   move.w #1,%d0
+12    rep   move.l #0x12345,%d0
+13    rep   swap %d0
+14    rep   ext.l %d0
+15    rep   lsl.l #1,%d0
+16    rep   lsl.l #8,%d0
+17    rep   lsl.l %d4,%d0
+18    rep   move.w (%a0),%d1
+19    rep   move.l (%a0),%d1
+20    rep   move.w %d1,(%a0)
+21    rep   move.l %d1,(%a0)
+22    rep   add.w (%a0),%d1
+23    rep   move.l (%a0)+,%d1
+24    rep   move.l %d1,-(%a1)
+25    rep   move.w 4(%a0),%d1
+26    rep   move.w 2(%a0,%d3.w),%d1
+27    rep   move.l %d1,4(%a0)
+28    rep   addq.w #1,(%a0)
+29    rep   lea 8(%a0),%a2
+30    rep   mulu.w %d0,%d1
+31    rep   muls.w %d0,%d1
+32    rep   move.l %d2,%d1; divu.w #7,%d1
+33    rep   movem.l %d0-%d3,(%a0)
+34    rep   movem.l (%a0),%d0/%d2-%d4
+35    rep   bra.s 1f; nop; 1:
+36    rep   bra.w 1f; 1:
+37    rep   beq.s 1f; nop; 1:
+38    rep   jsr (%a3)
+39    rep   bsr.w ret_insn
+40    loop  addq.l #1,%d1
+41    loop  move.l (%a0)+,(%a2)+
+42    loop  add.w (%a0)+,%d1
+43    rep   tas (%a0)

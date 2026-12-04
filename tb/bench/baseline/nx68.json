@@ -1,0 +1,302 @@
+{
+ "cores": [
+  "nx68"
+ ],
+ "problems": [],
+ "programs": {
+  "cpi": {
+   "rows": {
+    "1": {
+     "body": "nop",
+     "nx68": 1.0
+    },
+    "2": {
+     "body": "moveq #1,%d0",
+     "nx68": 1.0
+    },
+    "3": {
+     "body": "add.l %d0,%d1",
+     "nx68": 1.0
+    },
+    "4": {
+     "body": "add.w %d0,%d1",
+     "nx68": 1.0
+    },
+    "5": {
+     "body": "move.l %d0,%d1",
+     "nx68": 1.0
+    },
+    "6": {
+     "body": "cmp.l %d0,%d1",
+     "nx68": 1.0
+    },
+    "7": {
+     "body": "addq.l #1,%d0",
+     "nx68": 1.0
+    },
+    "8": {
+     "body": "addq.l #4,%a2",
+     "nx68": 1.0
+    },
+    "9": {
+     "body": "addi.w #1,%d0",
+     "nx68": 2.0
+    },
+    "10": {
+     "body": "addi.l #1,%d0",
+     "nx68": 3.0
+    },
+    "11": {
+     "body": "move.w #1,%d0",
+     "nx68": 2.0
+    },
+    "12": {
+     "body": "move.l #0x12345,%d0",
+     "nx68": 3.0
+    },
+    "13": {
+     "body": "swap %d0",
+     "nx68": 1.0
+    },
+    "14": {
+     "body": "ext.l %d0",
+     "nx68": 1.0
+    },
+    "15": {
+     "body": "lsl.l #1,%d0",
+     "nx68": 1.0
+    },
+    "16": {
+     "body": "lsl.l #8,%d0",
+     "nx68": 1.0
+    },
+    "17": {
+     "body": "lsl.l %d4,%d0",
+     "nx68": 2.0
+    },
+    "18": {
+     "body": "move.w (%a0),%d1",
+     "nx68": 3.0
+    },
+    "19": {
+     "body": "move.l (%a0),%d1",
+     "nx68": 3.0
+    },
+    "20": {
+     "body": "move.w %d1,(%a0)",
+     "nx68": 3.0
+    },
+    "21": {
+     "body": "move.l %d1,(%a0)",
+     "nx68": 3.0
+    },
+    "22": {
+     "body": "add.w (%a0),%d1",
+     "nx68": 3.0
+    },
+    "23": {
+     "body": "move.l (%a0)+,%d1",
+     "nx68": 3.0
+    },
+    "24": {
+     "body": "move.l %d1,-(%a1)",
+     "nx68": 3.0
+    },
+    "25": {
+     "body": "move.w 4(%a0),%d1",
+     "nx68": 3.0
+    },
+    "26": {
+     "body": "move.w 2(%a0,%d3.w),%d1",
+     "nx68": 3.0
+    },
+    "27": {
+     "body": "move.l %d1,4(%a0)",
+     "nx68": 3.0
+    },
+    "28": {
+     "body": "addq.w #1,(%a0)",
+     "nx68": 4.0
+    },
+    "29": {
+     "body": "lea 8(%a0),%a2",
+     "nx68": 2.0
+    },
+    "30": {
+     "body": "mulu.w %d0,%d1",
+     "nx68": 4.0
+    },
+    "31": {
+     "body": "muls.w %d0,%d1",
+     "nx68": 4.0
+    },
+    "32": {
+     "body": "move.l %d2,%d1; divu.w #7,%d1",
+     "nx68": 13.0
+    },
+    "33": {
+     "body": "movem.l %d0-%d3,(%a0)",
+     "nx68": 12.0
+    },
+    "34": {
+     "body": "movem.l (%a0),%d0/%d2-%d4",
+     "nx68": 12.0
+    },
+    "35": {
+     "body": "bra.s 1f; nop; 1:",
+     "nx68": 3.0
+    },
+    "36": {
+     "body": "bra.w 1f; 1:",
+     "nx68": 4.0
+    },
+    "37": {
+     "body": "beq.s 1f; nop; 1:",
+     "nx68": 2.0
+    },
+    "38": {
+     "body": "jsr (%a3)",
+     "nx68": 12.0
+    },
+    "39": {
+     "body": "bsr.w ret_insn",
+     "nx68": 11.0
+    },
+    "40": {
+     "body": "loop: addq.l #1,%d1; dbra",
+     "nx68": 5.0
+    },
+    "41": {
+     "body": "loop: move.l (%a0)+,(%a2)+; dbra",
+     "nx68": 9.0
+    },
+    "42": {
+     "body": "loop: add.w (%a0)+,%d1; dbra",
+     "nx68": 5.0
+    },
+    "43": {
+     "body": "tas (%a0)",
+     "nx68": 4.0
+    }
+   }
+  },
+  "suite": {
+   "expected": {
+    "1": "26866012",
+    "2": "001fe3ff",
+    "3": "0c8206d9",
+    "4": "01588a22",
+    "5": "fff9ffc4",
+    "6": "00163e00",
+    "7": "00e9ffdb",
+    "8": "2282c202"
+   },
+   "rows": {
+    "calls": {
+     "nx68": {
+      "cycles": 11754,
+      "fetch": {
+       "data": 3878,
+       "fetches": 9138,
+       "redirects": 391,
+       "used": 7881
+      },
+      "insns": 5376,
+      "result": "00e9ffdb"
+     }
+    },
+    "copy": {
+     "nx68": {
+      "cycles": 13923,
+      "fetch": {
+       "data": 4620,
+       "fetches": 13899,
+       "redirects": 1403,
+       "used": 9430
+      },
+      "insns": 5932,
+      "result": "001fe3ff"
+     }
+    },
+    "crc32": {
+     "nx68": {
+      "cycles": 28962,
+      "fetch": {
+       "data": 272,
+       "fetches": 28954,
+       "redirects": 2049,
+       "used": 26644
+      },
+      "insns": 19979,
+      "result": "26866012"
+     }
+    },
+    "itoa": {
+     "nx68": {
+      "cycles": 191868,
+      "fetch": {
+       "data": 54316,
+       "fetches": 133033,
+       "redirects": 8525,
+       "used": 100696
+      },
+      "insns": 66130,
+      "result": "2282c202"
+     }
+    },
+    "list": {
+     "nx68": {
+      "cycles": 16377,
+      "fetch": {
+       "data": 3348,
+       "fetches": 15586,
+       "redirects": 832,
+       "used": 12260
+      },
+      "insns": 8713,
+      "result": "00163e00"
+     }
+    },
+    "matmul": {
+     "nx68": {
+      "cycles": 25753,
+      "fetch": {
+       "data": 4408,
+       "fetches": 20552,
+       "redirects": 1408,
+       "used": 15104
+      },
+      "insns": 10641,
+      "result": "fff9ffc4"
+     }
+    },
+    "sort": {
+     "nx68": {
+      "cycles": 41076,
+      "fetch": {
+       "data": 6096,
+       "fetches": 39700,
+       "redirects": 2687,
+       "used": 31719
+      },
+      "insns": 21016,
+      "result": "0c8206d9"
+     }
+    },
+    "strings": {
+     "nx68": {
+      "cycles": 25153,
+      "fetch": {
+       "data": 3838,
+       "fetches": 25108,
+       "redirects": 2552,
+       "used": 18761
+      },
+      "insns": 15030,
+      "result": "01588a22"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,30 @@
+# Everything the Makefile and the test runners generate
+build/
+
+# Other build artifacts
+*.o
+*.out
+*.exe
+
+# Waveforms
+*.vcd
+*.vcd.gz
+*.lxt
+*.lxt2
+*.fst
+
+# Logs and test batch files
+*.log
+test_cases_*.txt
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDE / Editor artifacts
+.vscode/
+.idea/
+*.swp
+*~

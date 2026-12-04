@@ -1,0 +1,38 @@
+nx68
+Copyright (C) 2026 Necati Çakacı
+
+nx68 has two parts:
+
+rtl/
+    The core design, under a choice of two licences: the CERN Open
+    Hardware Licence Version 2 - Weakly Reciprocal, or the GNU General
+    Public License version 2 or (at your option) any later version
+    (SPDX: CERN-OHL-W-2.0 OR GPL-2.0-or-later). You may use it under
+    either. The licence texts are in CERN-OHL-W-2.0.txt and COPYING (GPL).
+    The GPL is offered so that the core can be combined with designs under
+    the GPL; under CERN-OHL-W the design around the core may keep a licence
+    of its own. Each file names its copyright holder and licence in its
+    header.
+
+tb/, the Makefile and the scripts
+    The verification environment: the GNU General Public License version 2
+    or (at your option) any later version (SPDX: GPL-2.0-or-later), the
+    licence text in COPYING. Each file names its copyright holder and
+    licence in its header.
+
+
+Third-party material
+--------------------
+
+Included in this repository:
+
+tb/step/SingleStepTests/
+    The SingleStepTests project's (https://github.com/SingleStepTests/m68000)
+    68000 single-step test vectors and other files, under the MIT licence.
+    Copyright (c) 2024 SingleStepTests; the licence text is in
+    tb/step/SingleStepTests/LICENSE.
+
+tb/cosim/musashi/
+    The Musashi emulator (https://github.com/kstenerud/Musashi) by Karl
+    Stenerud, under the MIT licence. Copyright (c) 1998-2001 Karl Stenerud;
+    the licence text is in tb/cosim/musashi/readme.txt.
